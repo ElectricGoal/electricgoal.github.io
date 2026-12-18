@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#c0c0c0"/>
+  <rect x="0" y="0" width="32" height="2" fill="#ffffff"/>
+  <rect x="0" y="0" width="2" height="32" fill="#ffffff"/>
+  <rect x="0" y="30" width="32" height="2" fill="#0a0a0a"/>
+  <rect x="30" y="0" width="2" height="32" fill="#0a0a0a"/>
+  <rect x="2" y="28" width="28" height="2" fill="#808080"/>
+  <rect x="28" y="2" width="2" height="28" fill="#808080"/>
+  <rect x="4" y="4" width="24" height="24" fill="#000080"/>
+  <!-- Pixel electric bolt -->
+  <path d="M18 6h4v2h-2v2h-2v2h-2v2h7v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v-4h2v-2h2v-2h2v-2h-7v-2h2v-2h2v-2h2V8h2V6z" fill="#ffcc00"/>
+</svg>

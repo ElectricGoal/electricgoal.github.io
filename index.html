@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="retro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>TuH (@ElectricGoal) — AI Engineer</title>
+    <meta
+      name="description"
+      content="TuH (@ElectricGoal) — AI Engineer building on-device inference engines, CUDA/MLX systems, and random bullshit stuffs with Claude, Codex and Gehihi. Best viewed in Netscape Navigator 4.7 at 800x600."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Toggleable pixel snow overlay -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <div class="relative z-10 mx-auto flex w-full max-w-[860px] flex-col gap-2.5 p-2 sm:p-4">
+      <!-- ==================== HEADER (ChatY2K Hero) ==================== -->
+      <header class="bevel-out bg-face flex flex-col items-center gap-1.5 p-3 text-center sm:p-4">
+        <div class="flex items-center justify-center gap-2">
+          <!-- Pixel lightning emblem -->
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="h-7 w-7 shrink-0">
+            <path d="M9 1h4v1h-1v2h-1v2h3v1h-1v2h-2v2H9v2H7v2H5v-3h1v-2h1V8H3V7h1V5h2V3h2V1z" transform="translate(1 1)" fill="#808080" />
+            <path d="M9 1h4v1h-1v2h-1v2h3v1h-1v2h-2v2H9v2H7v2H5v-3h1v-2h1V8H3V7h1V5h2V3h2V1z" fill="#ffcc00" />
+            <path d="M9 1h4v1h-4zM8 3h2v1H8zM6 5h2v1H6zM3 7h4v1H3z" fill="#fff7b2" />
+          </svg>
+          <h1
+            class="hero-title text-[34px] leading-none font-bold tracking-tight text-[#000080] sm:text-[38px]"
+            style="text-shadow: 2px 2px 0 #ffffff, 3px 3px 0 #808080"
+          >
+            TuH
+          </h1>
+        </div>
+
+        <p class="hero-handle flex items-center gap-1.5 text-[13px] text-[#000080]">
+          <span>aka</span>
+          <strong class="font-terminal">@ElectricGoal</strong>
+          <span class="retro-muted text-disabled">·</span>
+          <span>AI Engineer</span>
+        </p>
+
+        <p class="flex flex-wrap items-center justify-center gap-1.5 text-[14px]">
+          <span>Build random bullshit stuffs with <strong>Claude</strong>, <strong>Codex</strong> and <strong>Gehihi</strong></span>
+          <button
+            id="troll-btn"
+            type="button"
+            title="Click for a certified :trolling: status"
+            class="inline-flex cursor-pointer items-center gap-1 border border-transparent px-1 py-0.5 align-middle hover:border-[#808080]"
+          >
+            <!-- Custom pixel smirk / :trolling: badge -->
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="h-[18px] w-[18px]">
+              <rect x="3" y="2" width="10" height="12" fill="#ffffff" />
+              <rect x="2" y="4" width="12" height="8" fill="#ffffff" />
+              <rect x="3" y="1" width="10" height="1" fill="#0a0a0a" />
+              <rect x="2" y="2" width="1" height="2" fill="#0a0a0a" />
+              <rect x="13" y="2" width="1" height="2" fill="#0a0a0a" />
+              <rect x="1" y="4" width="1" height="8" fill="#0a0a0a" />
+              <rect x="14" y="4" width="1" height="8" fill="#0a0a0a" />
+              <rect x="2" y="12" width="1" height="2" fill="#0a0a0a" />
+              <rect x="13" y="12" width="1" height="2" fill="#0a0a0a" />
+              <rect x="3" y="14" width="10" height="1" fill="#0a0a0a" />
+              <!-- Eyes -->
+              <rect x="4" y="5" width="3" height="1" fill="#0a0a0a" />
+              <rect x="9" y="5" width="3" height="1" fill="#0a0a0a" />
+              <rect x="5" y="6" width="1" height="1" fill="#0a0a0a" />
+              <rect x="10" y="6" width="1" height="1" fill="#0a0a0a" />
+              <!-- Cheeky wide grin -->
+              <rect x="3" y="9" width="10" height="1" fill="#0a0a0a" />
+              <rect x="4" y="10" width="8" height="2" fill="#0a0a0a" />
+              <rect x="5" y="10" width="1" height="1" fill="#ffffff" />
+              <rect x="7" y="10" width="2" height="1" fill="#ffffff" />
+              <rect x="10" y="10" width="1" height="1" fill="#ffffff" />
+            </svg>
+            <span class="retro-accent-red font-terminal text-[11px] font-bold text-[#c00000]">:trolling:</span>
+          </button>
+        </p>
+
+        <p id="troll-quip" class="hero-handle hidden font-terminal text-[12px] text-[#000080]"></p>
+
+        <!-- NEW! starburst + live status line -->
+        <p class="mt-0.5 flex flex-wrap items-center justify-center gap-1.5 text-[13px]">
+          <span class="relative isolate inline-flex items-center justify-center px-[8px] py-[3px]">
+            <svg viewBox="0 0 40 40" aria-hidden="true" class="anim-starburst absolute inset-0 z-0 h-full w-full">
+              <polygon
+                points="20,0 24,13 37,7 29,19 40,25 27,26 31,39 20,31 9,39 13,26 0,25 11,19 3,7 16,13"
+                fill="#ffcc00"
+                stroke="#c00000"
+                stroke-width="1.5"
+              />
+            </svg>
+            <span class="relative z-10">
+              <span class="anim-blink text-[11px] font-bold text-[#c00000]">NEW!</span>
+            </span>
+          </span>
+          <span class="retro-muted text-disabled">
+            FLUNG 8B running at 189 tok/s on an 8 GB laptop GPU — no PyTorch required.
+            <span id="live-clock" class="font-terminal"></span>
+          </span>
+        </p>
+
+        <!-- Action buttons + utility toggles -->
+        <div class="mt-1.5 grid w-full grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
+          <div class="hidden sm:flex sm:items-center sm:justify-start">
+            <a href="#terminal" class="win-btn win-btn-sm font-terminal" title="Jump to interactive terminal">
+              &gt;_ terminal
+            </a>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2">
+            <a
+              href="https://github.com/ElectricGoal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="win-btn"
+            >
+              GitHub &gt;&gt;
+            </a>
+            <a
+              href="https://www.linkedin.com/in/electricgoal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="win-btn"
+            >
+              LinkedIn &gt;&gt;
+            </a>
+            <a href="mailto:tuhuynh.atwork@gmail.com" class="win-btn">
+              Email Me &gt;&gt;
+            </a>
+            <button
+              type="button"
+              class="win-btn"
+              data-copy="tuhuynh.atwork@gmail.com"
+              data-copy-label="Copy Email"
+            >
+              Copy Email
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center sm:justify-end">
+            <!-- Y2K 4-Season Pixel Switcher (click active season to toggle off) -->
+            <div class="flex items-center gap-[3px] motion-reduce:hidden" role="group" aria-label="Season effects">
+              <button
+                type="button"
+                data-season-btn="spring"
+                aria-label="Spring petals"
+                aria-pressed="false"
+                title="Spring — Y2K Sakura Petals"
+                class="win-btn win-btn-toggle px-[5px] py-[3px]"
+              >
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-[15px] w-[15px]" aria-hidden="true">
+                  <rect x="6" y="1" width="4" height="4" fill="#ff80b5" />
+                  <rect x="7" y="2" width="2" height="2" fill="#ffcce2" />
+                  <rect x="11" y="5" width="4" height="4" fill="#ff80b5" />
+                  <rect x="12" y="6" width="2" height="2" fill="#ffcce2" />
+                  <rect x="1" y="5" width="4" height="4" fill="#ff80b5" />
+                  <rect x="2" y="6" width="2" height="2" fill="#ffcce2" />
+                  <rect x="3" y="10" width="4" height="4" fill="#ff80b5" />
+                  <rect x="4" y="11" width="2" height="2" fill="#ffcce2" />
+                  <rect x="9" y="10" width="4" height="4" fill="#ff80b5" />
+                  <rect x="10" y="11" width="2" height="2" fill="#ffcce2" />
+                  <rect x="6" y="6" width="4" height="4" fill="#ffcc00" />
+                  <rect x="7" y="7" width="2" height="2" fill="#fff7b2" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-season-btn="summer"
+                aria-label="Summer sparkles"
+                aria-pressed="false"
+                title="Summer — Y2K Sun &amp; Sparkles"
+                class="win-btn win-btn-toggle px-[5px] py-[3px]"
+              >
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-[15px] w-[15px]" aria-hidden="true">
+                  <rect x="7" y="1" width="2" height="2" fill="#e67e00" />
+                  <rect x="7" y="13" width="2" height="2" fill="#e67e00" />
+                  <rect x="1" y="7" width="2" height="2" fill="#e67e00" />
+                  <rect x="13" y="7" width="2" height="2" fill="#e67e00" />
+                  <rect x="3" y="3" width="2" height="2" fill="#ff9900" />
+                  <rect x="11" y="3" width="2" height="2" fill="#ff9900" />
+                  <rect x="3" y="11" width="2" height="2" fill="#ff9900" />
+                  <rect x="11" y="11" width="2" height="2" fill="#ff9900" />
+                  <rect x="5" y="4" width="6" height="8" fill="#ffcc00" />
+                  <rect x="4" y="5" width="8" height="6" fill="#ffcc00" />
+                  <rect x="6" y="6" width="4" height="4" fill="#fff7b2" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-season-btn="fall"
+                aria-label="Fall autumn leaves"
+                aria-pressed="false"
+                title="Fall — Y2K Autumn Leaves"
+                class="win-btn win-btn-toggle px-[5px] py-[3px]"
+              >
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-[15px] w-[15px]" aria-hidden="true">
+                  <rect x="7" y="1" width="2" height="3" fill="#c03900" />
+                  <rect x="5" y="3" width="6" height="3" fill="#e64a19" />
+                  <rect x="2" y="5" width="12" height="3" fill="#ff5722" />
+                  <rect x="3" y="8" width="10" height="3" fill="#ff7043" />
+                  <rect x="5" y="6" width="6" height="3" fill="#ffab00" />
+                  <rect x="5" y="11" width="6" height="2" fill="#d84315" />
+                  <rect x="7" y="12" width="2" height="3" fill="#6d2900" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-season-btn="winter"
+                aria-label="Winter snowflakes"
+                aria-pressed="true"
+                title="Winter — Y2K Pixel Snowflakes"
+                class="win-btn win-btn-toggle px-[5px] py-[3px]"
+              >
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-[15px] w-[15px]" aria-hidden="true">
+                  <!-- Crisp 8-bit pixel crystal snowflake -->
+                  <rect x="7" y="1" width="2" height="14" fill="#1f5fa8" />
+                  <rect x="1" y="7" width="14" height="2" fill="#1f5fa8" />
+                  <rect x="3" y="3" width="2" height="2" fill="#1f5fa8" />
+                  <rect x="11" y="3" width="2" height="2" fill="#1f5fa8" />
+                  <rect x="3" y="11" width="2" height="2" fill="#1f5fa8" />
+                  <rect x="11" y="11" width="2" height="2" fill="#1f5fa8" />
+                  <rect x="5" y="5" width="6" height="6" fill="#5bc0ff" />
+                  <rect x="7" y="2" width="2" height="12" fill="#9bdcff" />
+                  <rect x="2" y="7" width="12" height="2" fill="#9bdcff" />
+                  <rect x="6" y="6" width="4" height="4" fill="#ffffff" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== LED PHOSPHOR MARQUEE ==================== -->
+      <div class="marquee-wrap bevel-field bg-ink text-terminal overflow-hidden py-1" role="region" aria-label="Status ticker">
+        <div class="anim-marquee font-terminal flex w-max whitespace-nowrap">
+          <span class="px-4 text-[13px] tracking-wide">
+            *** WELCOME TO TUH'S HOMEPAGE *** AI ENGINEER @ELECTRICGOAL *** BUILDING RANDOM BULLSHIT STUFFS WITH CLAUDE, CODEX &amp; GEHIHI *** MAC MINI M4 24GB + RTX 4060 8GB *** FLUNG 8B @ 189 TOK/S ON 8GB VRAM *** CURIO ON-DEVICE PHOTO SEARCH IN 8MS *** MERGED IN MFLUX &amp; HF DIFFUSERS *** HCMUS '24 *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.7 AT 800x600 ***
+          </span>
+          <span aria-hidden="true" class="px-4 text-[13px] tracking-wide">
+            *** WELCOME TO TUH'S HOMEPAGE *** AI ENGINEER @ELECTRICGOAL *** BUILDING RANDOM BULLSHIT STUFFS WITH CLAUDE, CODEX &amp; GEHIHI *** MAC MINI M4 24GB + RTX 4060 8GB *** FLUNG 8B @ 189 TOK/S ON 8GB VRAM *** CURIO ON-DEVICE PHOTO SEARCH IN 8MS *** MERGED IN MFLUX &amp; HF DIFFUSERS *** HCMUS '24 *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.7 AT 800x600 ***
+          </span>
+        </div>
+      </div>
+
+      <!-- ==================== QUICK JUMP MENU BAR ==================== -->
+      <nav aria-label="Section navigation" class="bevel-out bg-face flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 text-[13px]">
+        <div class="flex flex-wrap items-center gap-1">
+          <a href="#about" class="win-btn win-btn-sm"><u>A</u>bout.txt</a>
+          <a href="#builds" class="win-btn win-btn-sm"><u>B</u>uilds</a>
+          <a href="#oss" class="win-btn win-btn-sm"><u>O</u>pen Source</a>
+          <a href="#terminal" class="win-btn win-btn-sm"><u>T</u>erminal</a>
+        </div>
+        <span class="retro-muted font-terminal text-[11px] text-disabled">
+          C:\USERS\TUH\MYSITE&gt;
+        </span>
+      </nav>
+
+      <!-- ==================== WINDOW 1: ABOUT & BACKGROUND ==================== -->
+      <section id="about" class="win-window bevel-out bg-face p-[3px]" data-window="about">
+        <div class="win-titlebar from-title-from to-title-to flex items-center gap-1.5 bg-gradient-to-r px-1.5 py-[3px]">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="h-3.5 w-3.5 shrink-0">
+            <rect x="2" y="2" width="12" height="10" fill="#dfdfdf" />
+            <rect x="3" y="3" width="10" height="7" fill="#008080" />
+            <rect x="6" y="12" width="4" height="1" fill="#808080" />
+            <rect x="4" y="13" width="8" height="1" fill="#dfdfdf" />
+          </svg>
+          <h2 class="text-highlight flex-1 truncate text-[13px] font-bold tracking-tight">
+            System Properties — TuH (@ElectricGoal)
+          </h2>
+          <div class="flex gap-[2px]">
+            <button type="button" data-win-min class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Minimize window" aria-label="Minimize About window">─</button>
+            <button type="button" data-win-max class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Focus window" aria-label="Focus About window">□</button>
+            <button type="button" data-win-close class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Close window" aria-label="Close About window">✕</button>
+          </div>
+        </div>
+
+        <div class="win-body mt-[3px] flex flex-col gap-3 p-2.5 sm:p-3.5">
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-[200px_1fr]">
+            <!-- Profile Spec Card -->
+            <div class="bevel-field retro-card-surface flex flex-col items-center gap-2 bg-[#f5f5f5] p-3 text-center">
+              <div class="bevel-out bg-face p-1">
+                <img
+                  src="./ava/sumo.jpg"
+                  alt="Sumo — forever love you, my childhood friend"
+                  title="Sumo — forever love you, my childhood friend"
+                  width="116"
+                  height="116"
+                  class="block h-[116px] w-[116px] bg-[#008080] object-cover"
+                />
+              </div>
+              <p class="retro-muted text-[10px] italic leading-tight text-disabled">
+                ♥ Sumo — forever love you, my childhood friend
+              </p>
+              <div class="leading-tight">
+                <div class="text-[15px] font-bold">TuH</div>
+                <div class="retro-muted font-terminal text-[12px] text-disabled">@ElectricGoal</div>
+              </div>
+              <div class="bevel-groove w-full px-2 py-1 text-left font-terminal text-[11px] leading-relaxed">
+                <div><span class="font-bold">ROLE:</span> AI Engineer</div>
+                <div><span class="font-bold">EDU:</span> HCMUS '24</div>
+                <div><span class="font-bold">RIG:</span> Mac mini M4 24GB + RTX 4060 8GB</div>
+                <div><span class="font-bold">SQUAD:</span> Claude + Codex + Gehihi</div>
+              </div>
+            </div>
+
+            <!-- Bio + Career Boot Log -->
+            <div class="flex flex-col gap-2.5">
+              <div class="bevel-field retro-paper bg-white p-3">
+                <p class="text-[14px] leading-relaxed">
+                  Hey, I'm <strong>TuH</strong> — an <strong>AI Engineer</strong> who loves squeezing modern models onto local hardware (<strong>Mac mini M4 24 GB</strong> &amp; <strong>RTX 4060 8 GB</strong>), writing custom inference kernels, and building random bullshit stuffs with <strong>Claude</strong>, <strong>Codex</strong>, and <strong>Gehihi</strong>.
+                </p>
+                <p class="mt-2 text-[13px] leading-relaxed">
+                  Most of my energy goes into <strong>on-device AI</strong> (C++/CUDA, Apple Silicon MLX, CoreML, SwiftUI) and contributing upstream to open-source diffusion &amp; inference tooling.
+                </p>
+              </div>
+
+              <!-- Career Log Table -->
+              <div class="bevel-field bg-ink text-terminal p-2.5 font-terminal text-[12px]">
+                <div class="mb-1.5 border-b border-[#00ff41]/30 pb-1 text-[11px] uppercase tracking-wider text-[#8affaa]">
+                  C:\BIO\CHANGELOG.LOG — CAREER TIMELINE
+                </div>
+                <ul class="space-y-1.5">
+                  <li class="grid grid-cols-1 gap-0.5 sm:grid-cols-[118px_1fr] sm:gap-2">
+                    <span class="text-[#ffff55]">[2024 – NOW]</span>
+                    <span><strong>AI Engineer</strong> — On-device inference engines (CUDA / MLX), diffusion pipelines, native AI apps &amp; agentic experiments.</span>
+                  </li>
+                  <li class="grid grid-cols-1 gap-0.5 sm:grid-cols-[118px_1fr] sm:gap-2">
+                    <span class="text-[#7dd3fc]">[2023 – 2024]</span>
+                    <span><strong>Software &amp; Data Engineer</strong> — Shipped production software &amp; data pipelines before moving full-time into the AI field.</span>
+                  </li>
+                  <li class="grid grid-cols-1 gap-0.5 sm:grid-cols-[118px_1fr] sm:gap-2">
+                    <span class="text-[#c0c0c0]">[2024]</span>
+                    <span><strong>Graduated from HCMUS</strong> — VNUHCM – University of Science.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Win95 Status Bar -->
+          <div class="grid grid-cols-1 gap-1 text-[11px] sm:grid-cols-[1fr_auto_auto]">
+            <div class="bevel-groove px-2 py-0.5 font-terminal">Status: Shipping weird AI things</div>
+            <div class="bevel-groove px-2 py-0.5 font-terminal">Mac mini M4 24GB · RTX 4060 8GB</div>
+            <div class="bevel-groove px-2 py-0.5 font-terminal">tuhuynh.atwork@gmail.com</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== WINDOW 2: FEATURED BUILDS ==================== -->
+      <section id="builds" class="win-window bevel-out bg-face p-[3px]" data-window="builds">
+        <div class="win-titlebar from-title-from to-title-to flex items-center gap-1.5 bg-gradient-to-r px-1.5 py-[3px]">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="h-3.5 w-3.5 shrink-0">
+            <rect x="1" y="3" width="6" height="2" fill="#ffcc00" />
+            <rect x="1" y="5" width="14" height="9" fill="#ffdf55" />
+            <rect x="1" y="5" width="14" height="1" fill="#fff7b2" />
+            <rect x="1" y="13" width="14" height="1" fill="#806000" />
+          </svg>
+          <h2 class="text-highlight flex-1 truncate text-[13px] font-bold tracking-tight">
+            C:\Builds — Featured Projects (2 objects)
+          </h2>
+          <div class="flex gap-[2px]">
+            <button type="button" data-win-min class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Minimize window" aria-label="Minimize Builds window">─</button>
+            <button type="button" data-win-max class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Focus window" aria-label="Focus Builds window">□</button>
+            <button type="button" data-win-close class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Close window" aria-label="Close Builds window">✕</button>
+          </div>
+        </div>
+
+        <div class="win-body mt-[3px] flex flex-col gap-3 p-2.5 sm:p-3.5">
+          <!-- BUILD 1: flung_infer_engine -->
+          <article class="bevel-in retro-card-surface bg-[#efefef] p-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-terminal text-[16px] font-bold text-[#000080] hero-handle">
+                    flung_infer_engine
+                  </h3>
+                  <span class="retro-pill border border-[#808080] bg-[#ffffcc] px-1.5 py-0.5 font-terminal text-[11px] font-bold text-black">
+                    C++ / CUDA
+                  </span>
+                  <span class="retro-pill border border-[#808080] bg-[#e0f2fe] px-1.5 py-0.5 font-terminal text-[11px] text-black">
+                    NO PYTORCH
+                  </span>
+                  <span class="retro-pill border border-[#808080] bg-[#dcfce7] px-1.5 py-0.5 font-terminal text-[11px] text-black">
+                    8 GB VRAM
+                  </span>
+                </div>
+                <p class="mt-1.5 text-[13px] leading-relaxed">
+                  Minimal C++/CUDA inference engine for Black Forest Labs' <strong>FLUNG 8B</strong> semi-autoregressive flow language model. Compresses the <strong>18 GB bf16</strong> checkpoint down to a <strong>5.28 GB</strong> SVDQ 4-bit engine that runs locally on a laptop <strong>RTX 4060 (8 GB)</strong> — using WeaveLayer-style code-as-IR and captured CUDA graphs (<code>clean</code> &amp; <code>denoise</code>).
+                </p>
+              </div>
+            </div>
+
+            <!-- Real Benchmark Readout -->
+            <div class="bevel-field bg-ink text-terminal mt-2.5 grid grid-cols-2 gap-2 p-2.5 font-terminal text-[12px] sm:grid-cols-4">
+              <div>
+                <div class="text-[10px] text-[#8affaa]">SPEED (GSM8K / HE)</div>
+                <div class="text-[14px] font-bold text-[#ffff55]">145 / 189 tok/s</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#8affaa]">GSM8K (200)</div>
+                <div class="text-[14px] font-bold">88.6 <span class="text-[10px] font-normal text-[#8affaa]">(lab 87.9)</span></div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#8affaa]">ENGINE SIZE</div>
+                <div class="text-[14px] font-bold">5.28 GB <span class="text-[10px] font-normal text-[#8affaa]">from 18 GB</span></div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#8affaa]">PEAK VRAM</div>
+                <div class="text-[14px] font-bold">7,650 MB <span class="text-[10px] font-normal text-[#8affaa]">RTX 4060</span></div>
+              </div>
+            </div>
+
+            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+              <a
+                href="https://github.com/ElectricGoal/flung_infer_engine"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="win-btn win-btn-sm"
+              >
+                GitHub Repo &gt;&gt;
+              </a>
+              <a
+                href="https://electricgoal.github.io/flung_infer_engine/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="win-btn win-btn-sm"
+              >
+                Visual Explainer &gt;&gt;
+              </a>
+              <a
+                href="https://huggingface.co/ElectricGoal/flung-8b-engine"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="win-btn win-btn-sm"
+              >
+                HF Engine Weights &gt;&gt;
+              </a>
+            </div>
+          </article>
+
+          <!-- BUILD 2: curio -->
+          <article class="bevel-in retro-card-surface bg-[#efefef] p-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-terminal text-[16px] font-bold text-[#000080] hero-handle">
+                    curio
+                  </h3>
+                  <span class="retro-pill border border-[#808080] bg-[#ffedd5] px-1.5 py-0.5 font-terminal text-[11px] font-bold text-black">
+                    Swift / SwiftUI
+                  </span>
+                  <span class="retro-pill border border-[#808080] bg-[#e0e7ff] px-1.5 py-0.5 font-terminal text-[11px] text-black">
+                    CoreML + MLX
+                  </span>
+                  <span class="retro-pill border border-[#808080] bg-[#dcfce7] px-1.5 py-0.5 font-terminal text-[11px] text-black">
+                    100% ON-DEVICE
+                  </span>
+                </div>
+                <p class="mt-1.5 text-[13px] leading-relaxed">
+                  Native Apple Silicon macOS app to search any local photo folder by describing it — offline, zero accounts, photos never leave your Mac. Features natural-language &amp; example-image search (<strong>MobileCLIP-S4</strong> / CLIP), duplicate grouping, one-click Clean Up, smart tags, and multi-step filter chains with optional <strong>Liquid d1-2B</strong> vision verification.
+                </p>
+              </div>
+            </div>
+
+            <!-- Real Benchmark Readout -->
+            <div class="bevel-field bg-ink text-terminal mt-2.5 grid grid-cols-2 gap-2 p-2.5 font-terminal text-[12px] sm:grid-cols-4">
+              <div>
+                <div class="text-[10px] text-[#8affaa]">TEXT SEARCH (M4)</div>
+                <div class="text-[14px] font-bold text-[#ffff55]">~8 ms</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#8affaa]">INDEXING (M4)</div>
+                <div class="text-[14px] font-bold">~33 img/s</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#8affaa]">APP DOWNLOAD</div>
+                <div class="text-[14px] font-bold">~7 MB <span class="text-[10px] font-normal text-[#8affaa]">macOS 14+</span></div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#8affaa]">PRIVACY</div>
+                <div class="text-[14px] font-bold">Offline <span class="text-[10px] font-normal text-[#8affaa]">.curio index</span></div>
+              </div>
+            </div>
+
+            <!-- Copyable Install Line -->
+            <div class="bevel-field retro-paper mt-2 flex flex-wrap items-center justify-between gap-2 bg-white px-2.5 py-1.5 font-terminal text-[11px]">
+              <code class="overflow-x-auto whitespace-nowrap">curl -fsSL https://raw.githubusercontent.com/ElectricGoal/curio/main/scripts/install.sh | bash</code>
+              <button
+                type="button"
+                class="win-btn win-btn-sm shrink-0"
+                data-copy="curl -fsSL https://raw.githubusercontent.com/ElectricGoal/curio/main/scripts/install.sh | bash"
+                data-copy-label="Copy Install"
+              >
+                Copy Install
+              </button>
+            </div>
+
+            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+              <a
+                href="https://github.com/ElectricGoal/curio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="win-btn win-btn-sm"
+              >
+                GitHub Repo &gt;&gt;
+              </a>
+              <a
+                href="https://github.com/ElectricGoal/curio/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="win-btn win-btn-sm"
+              >
+                Latest Release &gt;&gt;
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== WINDOW 3: OPEN SOURCE CONTRIBUTIONS ==================== -->
+      <section id="oss" class="win-window bevel-out bg-face p-[3px]" data-window="oss">
+        <div class="win-titlebar from-title-from to-title-to flex items-center gap-1.5 bg-gradient-to-r px-1.5 py-[3px]">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" class="h-3.5 w-3.5 shrink-0">
+            <rect x="3" y="2" width="3" height="3" fill="#00ff41" />
+            <rect x="10" y="2" width="3" height="3" fill="#ffcc00" />
+            <rect x="4" y="5" width="1" height="6" fill="#ffffff" />
+            <rect x="11" y="5" width="1" height="3" fill="#ffffff" />
+            <rect x="5" y="7" width="6" height="1" fill="#ffffff" />
+            <rect x="3" y="11" width="3" height="3" fill="#00ff41" />
+          </svg>
+          <h2 class="text-highlight flex-1 truncate text-[13px] font-bold tracking-tight">
+            Open Source Contributions — Merged PRs.exe
+          </h2>
+          <div class="flex gap-[2px]">
+            <button type="button" data-win-min class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Minimize window" aria-label="Minimize Open Source window">─</button>
+            <button type="button" data-win-max class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Focus window" aria-label="Focus Open Source window">□</button>
+            <button type="button" data-win-close class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Close window" aria-label="Close Open Source window">✕</button>
+          </div>
+        </div>
+
+        <div class="win-body mt-[3px] flex flex-col gap-2.5 p-2.5 sm:p-3.5">
+          <!-- PR 1: mflux #997 -->
+          <article class="bevel-field retro-paper bg-white p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-[#6f42c1] px-1.5 py-0.5 font-terminal text-[11px] font-bold text-white">
+                  MERGED
+                </span>
+                <a
+                  href="https://github.com/mflux-community/mflux/pull/997"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="retro-link font-terminal text-[14px] font-bold"
+                >
+                  mflux-community/mflux #997
+                </a>
+              </div>
+              <span class="font-terminal text-[12px]">
+                <span class="font-bold text-[#15803d]">+4,807</span>
+                <span class="mx-1 text-[#808080]">/</span>
+                <span class="font-bold text-[#b91c1c]">-6</span>
+                <span class="retro-muted ml-1.5 text-disabled">(57 files)</span>
+              </span>
+            </div>
+
+            <div class="mt-1 font-bold text-[14px]">
+              feat: add DreamLite (text-to-image and edit)
+            </div>
+            <p class="mt-1 text-[13px] leading-relaxed">
+              Ported <strong>DreamLite</strong> (base &amp; mobile) to Apple MLX with two new CLI commands (<code>mflux-generate-dreamlite</code> and <code>mflux-generate-dreamlite-edit</code>), 4-bit/8-bit quantization, <code>--image-guidance</code>, 1 GB MLX cache capping (<strong>4.4 GB</strong> peak RAM for 1024×1024 on DreamLite-mobile), and <strong>68 fast tests</strong>.
+            </p>
+          </article>
+
+          <!-- PR 2: diffusers #14066 -->
+          <article class="bevel-field retro-paper bg-white p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-[#6f42c1] px-1.5 py-0.5 font-terminal text-[11px] font-bold text-white">
+                  MERGED
+                </span>
+                <a
+                  href="https://github.com/huggingface/diffusers/pull/14066"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="retro-link font-terminal text-[14px] font-bold"
+                >
+                  huggingface/diffusers #14066
+                </a>
+              </div>
+              <span class="font-terminal text-[12px]">
+                <span class="font-bold text-[#15803d]">+99</span>
+                <span class="mx-1 text-[#808080]">/</span>
+                <span class="font-bold text-[#b91c1c]">-3</span>
+                <span class="retro-muted ml-1.5 text-disabled">(2 files)</span>
+              </span>
+            </div>
+
+            <div class="mt-1 font-bold text-[14px]">
+              Fix DreamLite legacy block type aliases
+            </div>
+            <p class="mt-1 text-[13px] leading-relaxed">
+              Added UNet block type alias normalization in <code>DreamLiteUNetModel</code> dispatch helpers so saved checkpoints (like <code>carlofkl/DreamLite-base</code>) load cleanly via <code>from_pretrained()</code>, complete with a targeted regression test.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== WINDOW 4: INTERACTIVE RETRO TERMINAL ==================== -->
+      <section id="terminal" class="win-window bevel-out bg-face p-[3px]" data-window="terminal">
+        <div class="win-titlebar from-title-from to-title-to flex items-center gap-1.5 bg-gradient-to-r px-1.5 py-[3px]">
+          <span class="font-terminal text-[12px] font-bold text-[#00ff41]">&gt;_</span>
+          <h2 class="text-highlight flex-1 truncate text-[13px] font-bold tracking-tight">
+            MS-DOS Prompt — tuh@ether:~ (Interactive)
+          </h2>
+          <div class="flex gap-[2px]">
+            <button type="button" data-win-min class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Minimize window" aria-label="Minimize Terminal window">─</button>
+            <button type="button" data-win-max class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Focus window" aria-label="Focus Terminal window">□</button>
+            <button type="button" data-win-close class="win-chrome-btn bevel-out bg-face flex h-[15px] w-[16px] cursor-pointer items-center justify-center pb-[2px] text-[11px] leading-none font-bold text-black" title="Close window" aria-label="Close Terminal window">✕</button>
+          </div>
+        </div>
+
+        <div class="win-body mt-[3px] flex flex-col gap-2 p-2.5 sm:p-3">
+          <!-- Clickable Quick Commands -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="retro-muted font-terminal text-[11px] text-disabled">Quick run:</span>
+            <button type="button" class="win-btn win-btn-sm font-terminal" data-cmd="whoami">whoami</button>
+            <button type="button" class="win-btn win-btn-sm font-terminal" data-cmd="ls builds">ls builds</button>
+            <button type="button" class="win-btn win-btn-sm font-terminal" data-cmd="git log --oss">git log --oss</button>
+            <button type="button" class="win-btn win-btn-sm font-terminal" data-cmd="neofetch">neofetch</button>
+            <button type="button" class="win-btn win-btn-sm font-terminal" data-cmd="cat squad.txt">cat squad.txt</button>
+            <button type="button" class="win-btn win-btn-sm font-terminal" data-cmd="troll">troll</button>
+            <button type="button" class="win-btn win-btn-sm font-terminal" data-cmd="clear">clear</button>
+          </div>
+
+          <!-- Terminal Output Screen -->
+          <div
+            id="term-output"
+            class="bevel-field bg-ink text-terminal h-[200px] overflow-y-auto p-2.5 font-terminal text-[12px] leading-relaxed"
+            aria-live="polite"
+          ></div>
+
+          <!-- Command Input Row -->
+          <form id="term-form" class="flex items-center gap-1.5">
+            <div class="bevel-field bg-ink text-terminal flex flex-1 items-center gap-1.5 px-2 py-1 font-terminal text-[12px]">
+              <span class="shrink-0 text-[#ffff55]">tuh@ether:~$</span>
+              <input
+                id="term-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="type 'help', 'whoami', 'neofetch', 'troll'..."
+                aria-label="Terminal command input"
+                class="w-full bg-transparent text-[#00ff41] placeholder-[#00ff41]/40 outline-none"
+              />
+            </div>
+            <button type="submit" class="win-btn font-terminal">Run</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== FOOTER (ChatY2K Retro Shrine) ==================== -->
+      <footer class="bevel-out bg-face flex flex-col items-center gap-3 p-3 text-center sm:p-4">
+        <!-- Hazard Stripe Banner -->
+        <div class="bevel-out bg-face w-full max-w-[360px] p-[3px]">
+          <div class="anim-hazard h-3"></div>
+          <p class="px-2 py-[3px] text-center text-[12px] font-bold tracking-wide">
+            <span class="anim-blink">ALWAYS SHIPPING RANDOM BULLSHIT</span>
+          </p>
+          <div class="anim-hazard h-3"></div>
+        </div>
+
+        <!-- Original Pixel Squad Parade (nod to ChatY2K's hamster strip!) -->
+        <div
+          class="retro-only-strip bevel-field flex flex-wrap items-end justify-center gap-4 bg-[#fff8e1] px-4 py-2 text-black"
+          role="img"
+          aria-label="Pixel art parade of TuH's coding squad: Claude, Codex, Gehihi, and an 8GB GPU"
+        >
+          <!-- Claude pixel bot -->
+          <div class="anim-hop-1 flex flex-col items-center gap-0.5">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-8 w-8">
+              <rect x="4" y="2" width="8" height="2" fill="#d97757" />
+              <rect x="3" y="4" width="10" height="7" fill="#d97757" />
+              <rect x="5" y="6" width="2" height="2" fill="#0a0a0a" />
+              <rect x="9" y="6" width="2" height="2" fill="#0a0a0a" />
+              <rect x="6" y="9" width="4" height="1" fill="#fff8e1" />
+              <rect x="4" y="11" width="2" height="3" fill="#a8553a" />
+              <rect x="10" y="11" width="2" height="3" fill="#a8553a" />
+            </svg>
+            <span class="font-terminal text-[9px] font-bold">CLAUDE</span>
+          </div>
+
+          <!-- Codex pixel terminal bot -->
+          <div class="anim-hop-2 flex flex-col items-center gap-0.5">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-8 w-8">
+              <rect x="2" y="2" width="12" height="9" fill="#1e293b" />
+              <rect x="3" y="3" width="10" height="7" fill="#0f172a" />
+              <rect x="4" y="5" width="2" height="1" fill="#38bdf8" />
+              <rect x="5" y="6" width="2" height="1" fill="#38bdf8" />
+              <rect x="4" y="7" width="2" height="1" fill="#38bdf8" />
+              <rect x="8" y="7" width="4" height="1" fill="#00ff41" />
+              <rect x="5" y="11" width="6" height="2" fill="#475569" />
+              <rect x="4" y="13" width="8" height="1" fill="#94a3b8" />
+            </svg>
+            <span class="font-terminal text-[9px] font-bold">CODEX</span>
+          </div>
+
+          <!-- Gehihi pixel sparkle star -->
+          <div class="anim-hop-3 flex flex-col items-center gap-0.5">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-8 w-8">
+              <rect x="7" y="1" width="2" height="14" fill="#3b82f6" />
+              <rect x="1" y="7" width="14" height="2" fill="#3b82f6" />
+              <rect x="5" y="3" width="6" height="10" fill="#60a5fa" />
+              <rect x="3" y="5" width="10" height="6" fill="#60a5fa" />
+              <rect x="6" y="6" width="1" height="2" fill="#0a0a0a" />
+              <rect x="9" y="6" width="1" height="2" fill="#0a0a0a" />
+              <rect x="6" y="9" width="4" height="1" fill="#ffffff" />
+            </svg>
+            <span class="font-terminal text-[9px] font-bold">GEHIHI</span>
+          </div>
+
+          <!-- 8GB GPU pixel card -->
+          <div class="anim-hop-1 flex flex-col items-center gap-0.5">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-8 w-8">
+              <rect x="1" y="4" width="14" height="8" fill="#166534" />
+              <rect x="2" y="5" width="12" height="6" fill="#22c55e" />
+              <rect x="4" y="6" width="4" height="4" fill="#0a0a0a" />
+              <rect x="5" y="7" width="2" height="2" fill="#00ff41" />
+              <rect x="10" y="6" width="3" height="4" fill="#14532d" />
+              <rect x="3" y="12" width="10" height="2" fill="#eab308" />
+            </svg>
+            <span class="font-terminal text-[9px] font-bold">RTX 4060</span>
+          </div>
+
+          <!-- Mac mini M4 24GB pixel cube -->
+          <div class="anim-hop-2 flex flex-col items-center gap-0.5">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="h-8 w-8">
+              <rect x="2" y="4" width="12" height="8" fill="#9ca3af" />
+              <rect x="3" y="4" width="10" height="2" fill="#e5e7eb" />
+              <rect x="3" y="6" width="10" height="5" fill="#d1d5db" />
+              <rect x="4" y="9" width="2" height="1" fill="#111827" />
+              <rect x="7" y="9" width="2" height="1" fill="#111827" />
+              <rect x="11" y="9" width="1" height="1" fill="#ffffff" />
+              <rect x="3" y="12" width="10" height="1" fill="#374151" />
+            </svg>
+            <span class="font-terminal text-[9px] font-bold">M4 24GB</span>
+          </div>
+        </div>
+
+        <!-- LED Visitor Counter -->
+        <div class="flex flex-col items-center gap-1">
+          <span class="text-[11px] font-bold tracking-wide">YOU ARE VISITOR NUMBER</span>
+          <button
+            id="visitor-counter"
+            type="button"
+            title="Click to boost the counter (totally legitimate 1999 analytics)"
+            class="bevel-field bg-ink flex cursor-pointer gap-[2px] p-[3px]"
+            aria-label="Visitor counter"
+          >
+            <!-- Digits injected by JS -->
+          </button>
+        </div>
+
+        <!-- Mail the Webmaster -->
+        <p class="flex flex-wrap items-center justify-center gap-1.5 text-[13px]">
+          <a href="mailto:tuhuynh.atwork@gmail.com" class="retro-link inline-flex items-center gap-1.5">
+            <svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true" class="h-[14px] w-[18px]">
+              <rect x="0" y="1" width="16" height="10" fill="#808080" />
+              <rect x="1" y="2" width="14" height="8" fill="#ffffff" />
+              <rect x="4" y="4" width="8" height="4" fill="#ffffcc" />
+              <g class="anim-envelope">
+                <path d="M1 2 L8 7 L15 2 Z" fill="#e8e8e8" stroke="#808080" stroke-width="0.7" />
+              </g>
+            </svg>
+            <span>Mail the webmaster! (tuhuynh.atwork@gmail.com)</span>
+          </a>
+        </p>
+
+        <!-- Classic 88x31 Web Badges -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="flex h-[31px] w-[88px] flex-col items-center justify-center border border-[#dfdfdf] bg-[#000080] text-center leading-[1.1] text-white">
+            <span class="text-[9px] font-bold tracking-tight">BEST VIEWED IN</span>
+            <span class="text-[9px] tracking-tight">NETSCAPE 4.7</span>
+          </span>
+          <span class="flex h-[31px] w-[88px] flex-col items-center justify-center border border-[#dfdfdf] bg-[#c0c0c0] text-center leading-[1.1] text-black">
+            <span class="text-[9px] font-bold tracking-tight">BUILT WITH</span>
+            <span class="text-[9px] tracking-tight">CLAUDE+CODEX</span>
+          </span>
+          <span class="flex h-[31px] w-[88px] flex-col items-center justify-center border border-[#dfdfdf] bg-[#008080] text-center leading-[1.1] text-white">
+            <span class="text-[9px] font-bold tracking-tight">POWERED BY</span>
+            <span class="text-[9px] tracking-tight">RTX 4060 8GB</span>
+          </span>
+          <span class="flex h-[31px] w-[88px] flex-col items-center justify-center border border-[#dfdfdf] bg-[#ffcc00] text-center leading-[1.1] text-black">
+            <span class="text-[9px] font-bold tracking-tight">MAC MINI M4</span>
+            <span class="text-[9px] tracking-tight">24GB · MLX</span>
+          </span>
+          <span class="flex h-[31px] w-[88px] flex-col items-center justify-center border border-[#dfdfdf] bg-[#800000] text-center leading-[1.1] text-white">
+            <span class="text-[9px] font-bold tracking-tight">HCMUS</span>
+            <span class="text-[9px] tracking-tight">CLASS OF 2024</span>
+          </span>
+          <span class="flex h-[31px] w-[88px] flex-col items-center justify-center border border-[#dfdfdf] bg-[#14532d] text-center leading-[1.1] text-[#00ff41]">
+            <span class="text-[9px] font-bold tracking-tight">Y2K</span>
+            <span class="text-[9px] tracking-tight">COMPLIANT</span>
+          </span>
+        </div>
+
+        <p class="retro-muted max-w-[56ch] text-center text-[11px] leading-relaxed text-disabled">
+          This site is optimised for 800×600. If you can read this, your browser supports tables.<br />
+          Inspired by ChatY2K · Crafted by TuH (@ElectricGoal)
+        </p>
+      </footer>
+
+      <!-- Retro Win95 Toast Notification -->
+      <div
+        id="retro-toast"
+        role="status"
+        aria-live="polite"
+        class="bevel-out bg-face fixed right-3 bottom-3 z-50 hidden max-w-[300px] p-[3px] text-[12px]"
+      >
+        <div class="win-titlebar from-title-from to-title-to flex items-center justify-between bg-gradient-to-r px-1.5 py-[2px] text-[11px] font-bold text-white">
+          <span>System Alert</span>
+          <button id="toast-close" type="button" class="win-chrome-btn bevel-out bg-face flex h-[13px] w-[14px] cursor-pointer items-center justify-center text-[10px] leading-none text-black">✕</button>
+        </div>
+        <div id="toast-msg" class="px-2.5 py-2 text-left"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

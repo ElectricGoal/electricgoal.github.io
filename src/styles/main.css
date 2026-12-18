@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --color-desktop: #008080;
+  --color-face: #c0c0c0;
+  --color-face-light: #dfdfdf;
+  --color-shadow: #808080;
+  --color-highlight: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-disabled: #5c5c5c;
+  --color-title-from: #000080;
+  --color-title-to: #1084d0;
+  --color-select: #000080;
+  --color-terminal: #00ff41;
+
+  --font-ui: Tahoma, "MS Sans Serif", Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-terminal: "Lucida Console", Monaco, Consolas, "Courier New", monospace;
+  --font-chat: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-desktop);
+    background-image: url("/img/stars.svg");
+    background-repeat: repeat;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: none;
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-select);
+    color: var(--color-highlight);
+  }
+
+  :focus-visible {
+    outline: 1px dotted var(--color-ink);
+    outline-offset: -3px;
+  }
+}
+
+/* Classic Win95 / Win98 3D bevel primitives (inspired by ChatY2K) */
+.bevel-out {
+  box-shadow:
+    inset -1px -1px var(--color-ink),
+    inset 1px 1px var(--color-highlight),
+    inset -2px -2px var(--color-shadow),
+    inset 2px 2px var(--color-face-light);
+}
+
+.bevel-in {
+  box-shadow:
+    inset -1px -1px var(--color-highlight),
+    inset 1px 1px var(--color-ink),
+    inset -2px -2px var(--color-face-light),
+    inset 2px 2px var(--color-shadow);
+}
+
+.bevel-field {
+  box-shadow:
+    inset -1px -1px var(--color-highlight),
+    inset 1px 1px var(--color-shadow),
+    inset -2px -2px var(--color-face-light),
+    inset 2px 2px var(--color-ink);
+}
+
+.bevel-groove {
+  box-shadow:
+    inset -1px -1px var(--color-highlight),
+    inset 1px 1px var(--color-shadow);
+}
+
+/* Interactive Win95 button */
+.win-btn {
+  background-color: var(--color-face);
+  color: var(--color-ink);
+  box-shadow:
+    inset -1px -1px var(--color-ink),
+    inset 1px 1px var(--color-highlight),
+    inset -2px -2px var(--color-shadow),
+    inset 2px 2px var(--color-face-light);
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.win-btn:hover {
+  background-color: #cbcbcb;
+}
+
+.win-btn:active,
+.win-btn[aria-pressed="true"].win-btn-toggle {
+  box-shadow:
+    inset -1px -1px var(--color-highlight),
+    inset 1px 1px var(--color-ink),
+    inset -2px -2px var(--color-face-light),
+    inset 2px 2px var(--color-shadow);
+  padding: 5px 11px 3px 13px;
+}
+
+.win-btn[aria-pressed="true"].win-btn-toggle {
+  background-color: #d8d8d8;
+  padding: 4px 4px 2px 6px;
+}
+
+.win-btn-sm {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.win-btn-sm:active {
+  padding: 3px 7px 1px 9px;
+}
+
+/* Classic Win95 dithered checkerboard scrollbars */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--color-face) var(--color-face-light);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--color-highlight) 0 25%, var(--color-face) 0 50%) 0 0 / 4px 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-face);
+  box-shadow:
+    inset -1px -1px var(--color-ink),
+    inset 1px 1px var(--color-highlight),
+    inset -2px -2px var(--color-shadow),
+    inset 2px 2px var(--color-face-light);
+}
+
+::-webkit-scrollbar-button:single-button {
+  background-color: var(--color-face);
+  box-shadow:
+    inset -1px -1px var(--color-ink),
+    inset 1px 1px var(--color-highlight),
+    inset -2px -2px var(--color-shadow),
+    inset 2px 2px var(--color-face-light);
+  background-position: 50%;
+  background-repeat: no-repeat;
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M3.5 1.5L7 5.5H0z' fill='black'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M0 1.5H7L3.5 5.5z' fill='black'/%3E%3C/svg%3E");
+}
+
+/* Retro links */
+.retro-link {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.retro-link:visited {
+  color: #551a8b;
+}
+
+.retro-link:hover {
+  color: #ee0000;
+}
+
+/* Retro Animations */
+@keyframes y2k-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.anim-marquee {
+  animation: y2k-marquee 30s linear infinite;
+}
+
+.marquee-wrap:hover .anim-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes y2k-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.anim-blink {
+  animation: y2k-blink 1.05s step-end infinite;
+}
+
+@keyframes y2k-starburst {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-starburst {
+  animation: y2k-starburst 12s linear infinite;
+}
+
+@keyframes y2k-hazard {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 32px 0;
+  }
+}
+
+.anim-hazard {
+  background-image: repeating-linear-gradient(45deg, #ffcc00 0 8px, #0a0a0a 8px 16px);
+  background-size: 32px 32px;
+  animation: y2k-hazard 1.2s linear infinite;
+}
+
+@keyframes y2k-hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.anim-hop-1 {
+  animation: y2k-hop 0.55s steps(2, end) infinite;
+}
+
+.anim-hop-2 {
+  animation: y2k-hop 0.55s steps(2, end) 0.18s infinite;
+}
+
+.anim-hop-3 {
+  animation: y2k-hop 0.55s steps(2, end) 0.36s infinite;
+}
+
+@keyframes y2k-envelope {
+  0%, 78%, 100% {
+    transform: scaleY(1);
+  }
+  88% {
+    transform: scaleY(-0.35);
+  }
+}
+
+.anim-envelope {
+  transform-origin: 8px 2px;
+  animation: y2k-envelope 2.6s ease-in-out infinite;
+}
+
+/* Snow canvas overlay */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-marquee,
+  .anim-blink,
+  .anim-starburst,
+  .anim-hazard,
+  .anim-hop-1,
+  .anim-hop-2,
+  .anim-hop-3,
+  .anim-envelope {
+    animation: none !important;
+  }
+  #snow-canvas {
+    display: none !important;
+  }
+}
