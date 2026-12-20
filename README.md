@@ -6,7 +6,7 @@ Personal portfolio for **TuH** (`@ElectricGoal`), styled after [ChatY2K](https:/
 
 - **Vite** + **Tailwind CSS v4**
 - Vanilla ES modules (zero frontend framework overhead)
-- Configured for **Cloudflare Pages**
+- Deployed with **GitHub Pages** at <https://electricgoal.github.io/>
 
 ## Local Development
 
@@ -22,12 +22,11 @@ npm run build
 npm run preview
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy
 
-1. Push this repo to GitHub (`ElectricGoal/mysite`).
-2. In **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**, select `ElectricGoal/mysite`.
-3. Use these build settings:
-   - **Framework preset:** `Vite`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Node `22` is pinned via `.node-version`, and asset caching/security headers are configured in `public/_headers`.
+Every push to `main` builds the site and publishes `dist/` to GitHub Pages (`.github/workflows/pages.yml`). Node `22` is pinned via `.node-version`.
+
+## Pages
+
+- `/`: the homepage (`index.html`, `src/`).
+- `/flung-8b-engine/`: the report for [flung-8b-engine](https://github.com/ElectricGoal/flung-8b-engine), static files in `public/flung-8b-engine/`.

@@ -597,7 +597,7 @@ const COMMANDS = {
   help: () => [
     'Available commands:',
     '  whoami           - print TuH bio & status',
-    '  ls builds        - list shipped builds (flung_infer_engine, curio)',
+    '  ls builds        - list shipped builds (flung-8b-engine, curio)',
     '  git log --oss    - list merged open-source PRs',
     '  cat squad.txt    - meet Claude, Codex & Gehihi',
     '  cat sumo.txt     - a note for my childhood friend',
@@ -615,7 +615,7 @@ const COMMANDS = {
     'Rig:  Mac mini M4 (24 GB) + RTX 4060 (8 GB)',
   ],
   'ls builds': () => [
-    'drwxr-xr-x  flung_infer_engine/  Minimal C++/CUDA FLUNG 8B engine (5.28 GB, 189 tok/s on 8 GB RTX 4060)',
+    'drwxr-xr-x  flung-8b-engine/     Minimal C++/CUDA FLUNG 8B engine (5.28 GB, 189 tok/s on 8 GB RTX 4060)',
     'drwxr-xr-x  curio/               Native macOS on-device semantic photo search (~8 ms search, ~33 img/s on M4)',
   ],
   ls: () => [
