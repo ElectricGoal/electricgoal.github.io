@@ -33,7 +33,7 @@
   var grid = $('dn-grid');
   if (grid) {
     var cells = words.map(function () { var c = h('div', 'cell', ''); grid.appendChild(c); return c; });
-    var slider = $('dn-step'), play = $('dn-play'), timer = null;
+    var slider = $('dn-step'), play = $('dn-play'), dnTimer = null;
     var render = function () {
       var s = +slider.value, settled = 0;
       words.forEach(function (w, i) {
@@ -51,17 +51,17 @@
       if (s >= STOP) { b.textContent = 'Words unchanged for 4 steps: the block stops at step ' + STOP + ' and skips the other ' + (64 - STOP) + '.'; b.className = 'stopbadge show'; }
       else b.className = 'stopbadge';
     };
-    var stop = function () { clearInterval(timer); timer = null; play.textContent = '▶ Play'; play.setAttribute('aria-pressed', 'false'); };
+    var dnStop = function () { clearInterval(dnTimer); dnTimer = null; play.textContent = '▶ Play'; play.setAttribute('aria-pressed', 'false'); };
     play.addEventListener('click', function () {
-      if (timer) { stop(); return; }
+      if (dnTimer) { dnStop(); return; }
       if (+slider.value >= STOP) slider.value = 0;
       play.textContent = '❚❚ Pause'; play.setAttribute('aria-pressed', 'true');
-      timer = setInterval(function () {
+      dnTimer = setInterval(function () {
         slider.value = Math.min(64, +slider.value + 1); render();
-        if (+slider.value >= STOP) stop();
+        if (+slider.value >= STOP) dnStop();
       }, reduce ? 350 : 260);
     });
-    slider.addEventListener('input', function () { stop(); render(); });
+    slider.addEventListener('input', function () { dnStop(); render(); });
     render();
   }
 
