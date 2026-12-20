@@ -615,7 +615,7 @@ const COMMANDS = {
     'Rig:  Mac mini M4 (24 GB) + RTX 4060 (8 GB)',
   ],
   'ls builds': () => [
-    'drwxr-xr-x  flung-8b-engine/     Minimal C++/CUDA FLUNG 8B engine (5.28 GB, 189 tok/s on 8 GB RTX 4060)',
+    'drwxr-xr-x  flung-8b-engine/     Minimal C++/CUDA FLUNG 8B engine (4.46 GB, 232 tok/s on 8 GB RTX 4060)',
     'drwxr-xr-x  curio/               Native macOS on-device semantic photo search (~8 ms search, ~33 img/s on M4)',
   ],
   ls: () => [
@@ -654,7 +654,7 @@ const COMMANDS = {
   ],
   troll: () => [TROLL_QUIPS[Math.floor(Math.random() * TROLL_QUIPS.length)]],
   date: () => [new Date().toString() + ' (mentally Dec 31, 1999)'],
-  'rm -rf /': () => ['ACCESS DENIED: nice try, my 5.28 GB FLUNG engine stays right where it is.'],
+  'rm -rf /': () => ['ACCESS DENIED: nice try, my 4.46 GB FLUNG engine stays right where it is.'],
 }
 
 function appendLine(text, colorClass = 'text-terminal') {

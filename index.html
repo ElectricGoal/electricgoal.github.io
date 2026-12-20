@@ -94,7 +94,7 @@
             </span>
           </span>
           <span class="retro-muted text-disabled">
-            FLUNG 8B running at 189 tok/s on an 8 GB laptop GPU — no PyTorch required.
+            FLUNG 8B running at 232 tok/s on an 8 GB laptop GPU — no PyTorch required.
             <span id="live-clock" class="font-terminal"></span>
           </span>
         </p>
@@ -234,10 +234,10 @@
       <div class="marquee-wrap bevel-field bg-ink text-terminal overflow-hidden py-1" role="region" aria-label="Status ticker">
         <div class="anim-marquee font-terminal flex w-max whitespace-nowrap">
           <span class="px-4 text-[13px] tracking-wide">
-            *** WELCOME TO TUH'S HOMEPAGE *** AI ENGINEER @ELECTRICGOAL *** BUILDING RANDOM BULLSHIT STUFFS WITH CLAUDE, CODEX &amp; GEHIHI *** MAC MINI M4 24GB + RTX 4060 8GB *** FLUNG 8B @ 189 TOK/S ON 8GB VRAM *** CURIO ON-DEVICE PHOTO SEARCH IN 8MS *** MERGED IN MFLUX &amp; HF DIFFUSERS *** HCMUS '24 *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.7 AT 800x600 ***
+            *** WELCOME TO TUH'S HOMEPAGE *** AI ENGINEER @ELECTRICGOAL *** BUILDING RANDOM BULLSHIT STUFFS WITH CLAUDE, CODEX &amp; GEHIHI *** MAC MINI M4 24GB + RTX 4060 8GB *** FLUNG 8B @ 232 TOK/S ON 8GB VRAM *** CURIO ON-DEVICE PHOTO SEARCH IN 8MS *** MERGED IN MFLUX &amp; HF DIFFUSERS *** HCMUS '24 *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.7 AT 800x600 ***
           </span>
           <span aria-hidden="true" class="px-4 text-[13px] tracking-wide">
-            *** WELCOME TO TUH'S HOMEPAGE *** AI ENGINEER @ELECTRICGOAL *** BUILDING RANDOM BULLSHIT STUFFS WITH CLAUDE, CODEX &amp; GEHIHI *** MAC MINI M4 24GB + RTX 4060 8GB *** FLUNG 8B @ 189 TOK/S ON 8GB VRAM *** CURIO ON-DEVICE PHOTO SEARCH IN 8MS *** MERGED IN MFLUX &amp; HF DIFFUSERS *** HCMUS '24 *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.7 AT 800x600 ***
+            *** WELCOME TO TUH'S HOMEPAGE *** AI ENGINEER @ELECTRICGOAL *** BUILDING RANDOM BULLSHIT STUFFS WITH CLAUDE, CODEX &amp; GEHIHI *** MAC MINI M4 24GB + RTX 4060 8GB *** FLUNG 8B @ 232 TOK/S ON 8GB VRAM *** CURIO ON-DEVICE PHOTO SEARCH IN 8MS *** MERGED IN MFLUX &amp; HF DIFFUSERS *** HCMUS '24 *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.7 AT 800x600 ***
           </span>
         </div>
       </div>
@@ -245,10 +245,10 @@
       <!-- ==================== QUICK JUMP MENU BAR ==================== -->
       <nav aria-label="Section navigation" class="bevel-out bg-face flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 text-[13px]">
         <div class="flex flex-wrap items-center gap-1">
-          <a href="#about" class="win-btn win-btn-sm"><u>A</u>bout.txt</a>
-          <a href="#builds" class="win-btn win-btn-sm"><u>B</u>uilds</a>
-          <a href="#oss" class="win-btn win-btn-sm"><u>O</u>pen Source</a>
-          <a href="#terminal" class="win-btn win-btn-sm"><u>T</u>erminal</a>
+          <a href="#about" class="win-btn win-btn-sm"><span><u>A</u>bout.txt</span></a>
+          <a href="#builds" class="win-btn win-btn-sm"><span><u>B</u>uilds</span></a>
+          <a href="#oss" class="win-btn win-btn-sm"><span><u>O</u>pen Source</span></a>
+          <a href="#terminal" class="win-btn win-btn-sm"><span><u>T</u>erminal</span></a>
         </div>
         <span class="retro-muted font-terminal text-[11px] text-disabled">
           C:\USERS\TUH\MYSITE&gt;
@@ -385,7 +385,7 @@
                   </span>
                 </div>
                 <p class="mt-1.5 text-[13px] leading-relaxed">
-                  Minimal C++/CUDA inference engine for Black Forest Labs' <strong>FLUNG 8B</strong> semi-autoregressive flow language model. Compresses the <strong>18 GB bf16</strong> checkpoint down to a <strong>5.28 GB</strong> SVDQ 4-bit engine that runs locally on a laptop <strong>RTX 4060 (8 GB)</strong> — using WeaveLayer-style code-as-IR and captured CUDA graphs (<code>clean</code> &amp; <code>denoise</code>).
+                  Minimal C++/CUDA inference engine for Black Forest Labs' <strong>FLUNG 8B</strong> semi-autoregressive flow language model. Compresses the <strong>18 GB bf16</strong> checkpoint down to a <strong>4.46 GB</strong> Orbit 4-bit engine that runs locally on a laptop <strong>RTX 4060 (8 GB)</strong> — using WeaveLayer-style code-as-IR and captured CUDA graphs (<code>clean</code> &amp; <code>denoise</code>).
                 </p>
               </div>
             </div>
@@ -394,19 +394,19 @@
             <div class="bevel-field bg-ink text-terminal mt-2.5 grid grid-cols-2 gap-2 p-2.5 font-terminal text-[12px] sm:grid-cols-4">
               <div>
                 <div class="text-[10px] text-[#8affaa]">SPEED (GSM8K / HE)</div>
-                <div class="text-[14px] font-bold text-[#ffff55]">145 / 189 tok/s</div>
+                <div class="text-[14px] font-bold text-[#ffff55]">167 / 232 tok/s</div>
               </div>
               <div>
                 <div class="text-[10px] text-[#8affaa]">GSM8K (200)</div>
-                <div class="text-[14px] font-bold">88.6 <span class="text-[10px] font-normal text-[#8affaa]">(lab 87.9)</span></div>
+                <div class="text-[14px] font-bold">88.0 <span class="text-[10px] font-normal text-[#8affaa]">(lab 87.9)</span></div>
               </div>
               <div>
                 <div class="text-[10px] text-[#8affaa]">ENGINE SIZE</div>
-                <div class="text-[14px] font-bold">5.28 GB <span class="text-[10px] font-normal text-[#8affaa]">from 18 GB</span></div>
+                <div class="text-[14px] font-bold">4.46 GB <span class="text-[10px] font-normal text-[#8affaa]">from 18 GB</span></div>
               </div>
               <div>
                 <div class="text-[10px] text-[#8affaa]">PEAK VRAM</div>
-                <div class="text-[14px] font-bold">7,650 MB <span class="text-[10px] font-normal text-[#8affaa]">RTX 4060</span></div>
+                <div class="text-[14px] font-bold">6,821 MB <span class="text-[10px] font-normal text-[#8affaa]">RTX 4060</span></div>
               </div>
             </div>
 

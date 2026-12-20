@@ -282,14 +282,14 @@
   animation: y2k-envelope 2.6s ease-in-out infinite;
 }
 
-/* Snow canvas overlay */
+/* Season particles: behind the windows, so they never cross text */
 #snow-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 40;
+  z-index: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
