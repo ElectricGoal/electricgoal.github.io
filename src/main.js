@@ -623,6 +623,7 @@ const COMMANDS = {
     'Tip: try "ls builds", "cat squad.txt", or "cat sumo.txt"',
   ],
   'git log --oss': () => [
+    '* PR #1066  [MERGED] mflux-community/mflux   Add Kandinsky ImageSR 2.0 (4B) & Flash (2B) upscalers (+3615/-2, 43 files)',
     '* PR #997   [MERGED] mflux-community/mflux   feat: add DreamLite (text-to-image and edit) (+4807/-6, 68 tests)',
     '* PR #14066 [MERGED] huggingface/diffusers   Fix DreamLite legacy block type aliases (+99/-3)',
   ],

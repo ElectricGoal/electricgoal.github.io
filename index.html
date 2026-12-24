@@ -537,7 +537,39 @@
         </div>
 
         <div class="win-body mt-[3px] flex flex-col gap-2.5 p-2.5 sm:p-3.5">
-          <!-- PR 1: mflux #997 -->
+          <!-- PR 1: mflux #1066 -->
+          <article class="bevel-field retro-paper bg-white p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-[#6f42c1] px-1.5 py-0.5 font-terminal text-[11px] font-bold text-white">
+                  MERGED
+                </span>
+                <a
+                  href="https://github.com/mflux-community/mflux/pull/1066"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="retro-link font-terminal text-[14px] font-bold"
+                >
+                  mflux-community/mflux #1066
+                </a>
+              </div>
+              <span class="font-terminal text-[12px]">
+                <span class="font-bold text-[#15803d]">+3,615</span>
+                <span class="mx-1 text-[#808080]">/</span>
+                <span class="font-bold text-[#b91c1c]">-2</span>
+                <span class="retro-muted ml-1.5 text-disabled">(43 files)</span>
+              </span>
+            </div>
+
+            <div class="mt-1 font-bold text-[14px]">
+              Add Kandinsky ImageSR 2.0 (4B) and ImageSR 2.0 Flash (2B) upscalers
+            </div>
+            <p class="mt-1 text-[13px] leading-relaxed">
+              Ported single-step <strong>Kandinsky ImageSR 2.0 (4B)</strong> and <strong>Flash (2B)</strong> upscalers to Apple MLX via <code>mflux-upscale-kandinsky-imagesr</code>, supporting 1×/2×/4× upscaling, 9 <code>--creativity</code> detail levels, tile <code>--overlap</code> blending, 8-bit quantization (<code>-q 8</code>), <code>mflux-save</code>, and fast PyTorch-reference parity tests.
+            </p>
+          </article>
+
+          <!-- PR 2: mflux #997 -->
           <article class="bevel-field retro-paper bg-white p-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
@@ -569,7 +601,7 @@
             </p>
           </article>
 
-          <!-- PR 2: diffusers #14066 -->
+          <!-- PR 3: diffusers #14066 -->
           <article class="bevel-field retro-paper bg-white p-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
